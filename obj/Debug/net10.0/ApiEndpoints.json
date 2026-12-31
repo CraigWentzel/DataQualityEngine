@@ -1,0 +1,44 @@
+[
+  {
+    "ContainingType": "DataQualityEngine.Controllers.QualityController",
+    "Method": "Batch",
+    "RelativePath": "api/quality/batches/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "DataQualityEngine.Controllers.QualityController",
+    "Method": "Summary",
+    "RelativePath": "api/quality/summary",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "DataQualityEngine.Controllers.QualityController",
+    "Method": "Validate",
+    "RelativePath": "api/quality/validate",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "DataQualityEngine.DTOs.ValidationRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

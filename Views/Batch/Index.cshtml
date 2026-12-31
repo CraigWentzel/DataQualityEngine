@@ -1,0 +1,122 @@
+﻿@model IEnumerable<DataQualityEngine.Models.QualityBatch>
+
+@{
+    ViewData["Title"] = "Batch History";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Batch History</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #0f172a;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th {
+            background: #0f172a;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .btn {
+            background: #2563eb;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="back" href="/Home/Index">
+        ← Back to Dashboard
+    </a>
+
+    <div class="container">
+
+        <h1>Validation Batch History</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Batch ID</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Passed</th>
+                    <th>Failed</th>
+                    <th>Pass Rate</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var batch in Model)
+                {
+                    double percentage = batch.Total > 0
+                        ? Math.Round((double)batch.Passed / batch.Total * 100, 2)
+                        : 0;
+
+                    <tr>
+                        <td>@batch.Id</td>
+                        <td>@batch.CreatedUtc.ToString("dd MMM yyyy HH:mm")</td>
+                        <td>@batch.Total</td>
+                        <td>@batch.Passed</td>
+                        <td>@batch.Failed</td>
+                        <td>@percentage%</td>
+                        <td>
+                            <a class="btn"
+                               href="/Batch/Details/@batch.Id">
+                                View Details
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+</body>
+</html>
